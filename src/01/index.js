@@ -4,19 +4,27 @@ const solve = (data) => {
   var lefts = []
   var rights = []
   data.forEach((line) => {
-    lefts.push(Number(line[0]))
-    rights.push(Number(line[4]))
+    const parts = line.split('   ')
+    lefts.push(Number(parts[0]))
+    rights.push(Number(parts[1]))
   })
   lefts.sort()
   rights.sort()
   var distance = 0
   lefts.forEach((left, index) => {
-    distance += Math.abs(left - rights[index])
+    distance += Math.abs(left - rights[index] || 0)
   })
   console.log('> result 1:', distance)
 
-  // and the second part here
-  // console.log('> result 2:')
+  const quantities = rights.reduce((counts, currentValue) => {
+    counts[currentValue] = (counts[currentValue] || 0) + 1
+    return counts
+  }, {})
+  var similarity = 0
+  lefts.forEach((left) => {
+    similarity += left * quantities[left] || 0
+  })
+  console.log('> result 2:', similarity)
 }
 
 export default function () {
